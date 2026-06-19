@@ -1,0 +1,82 @@
+
+---
+
+# 📁 5. docs/implementation-4.md (DETAILED)
+
+```markdown
+# Implementation 4: Cost Analysis & Optimization
+
+## Objective
+
+Use AWS Cost Explorer to analyze spending trends and identify optimization opportunities.
+
+This introduces cost intelligence.
+
+---
+
+## Step 1: Open Cost Explorer
+
+1. Go to Billing Console
+2. Select Cost Explorer
+3. Enable if first time
+
+---
+
+## Step 2: Analyze Monthly Trends
+
+Configure:
+- Time range: Last 6 months
+- Granularity: Monthly
+
+Observe:
+- Cost increases
+- Spending spikes
+- Trend consistency
+
+---
+
+## Step 3: Group by Service
+
+1. Select:
+   - Group by → Service
+
+Identify:
+- EC2
+- S3
+- NAT Gateway
+- Data Transfer
+
+Determine top cost driver.
+
+---
+
+## Step 4: Group by Usage Type
+
+Switch to:
+- Group by → Usage Type
+
+Analyze:
+- Compute hours
+- Storage usage
+- Network transfer spikes
+
+---
+
+## Step 5: Optimization Insights
+
+Common recommendations:
+
+- Stop idle EC2 instances
+- Right-size compute resources
+- Remove unused EBS volumes
+- Reduce data transfer costs
+- Use Auto Scaling
+- Consider Savings Plans
+
+---
+
+## Result
+
+- Full visibility into AWS spending
+- Identification of inefficiencies
+- Cost optimization opportunities defined
