@@ -1,0 +1,78 @@
+# Implementation 3: Automated Cost Control with AWS Budget Actions
+
+## Objective
+
+Move beyond alerts into automated enforcement by restricting AWS resource creation when cost thresholds are exceeded.
+
+This introduces financial guardrails.
+
+---
+
+## Step 1: Create IAM Policy (Cost Control)
+
+This policy denies EC2 instance creation.
+
+### Steps:
+1. Go to IAM → Policies → Create policy
+2. Choose JSON editor
+3. Paste:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyEC2RunInstances",
+      "Effect": "Deny",
+      "Action": "ec2:RunInstances",
+      "Resource": "*"
+    }
+  ]
+}
+4. Name: cost-control-deny-ec2
+
+---
+
+## Step 2: Create IAM Role for Budget Actions
+Go to IAM → Roles → Create role
+Select:
+AWS Service → Budgets
+Attach policies:
+cost-control-deny-ec2
+IAMFullAccess
+Name role:
+budget-enforcement-role
+
+---
+
+## Step 3: Attach Budget Action
+Go to Budgets
+Open:
+monthly-cost-monitor
+Edit → Attach actions
+Select:
+80% actual cost alert
+
+---
+
+## Step 4: Configure Action
+Set:
+IAM Role: budget-enforcement-role
+Action Type: Apply IAM Policy
+Policy: cost-control-deny-ec2
+Target: IAM User
+
+---
+
+## Step 5: Validation
+Test 1: Budget Trigger
+Email notification received at threshold
+Test 2: EC2 Launch Attempt
+Attempt to launch instance
+Expected result: AccessDenied error
+
+---
+
+## Result
+AWS automatically blocks EC2 provisioning at threshold
+Cost control is enforced programmatically
