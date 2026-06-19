@@ -1,0 +1,75 @@
+# Implementation 5: Tag Governance & Cost Accountability
+
+## Objective
+
+Introduce structured tagging to enable cost allocation, ownership tracking, and governance enforcement.
+
+This completes enterprise FinOps governance lifecycle.
+
+---
+
+## Step 1: Define Tagging Standards
+
+Required tags:
+
+- Project
+- Environment
+- Owner
+
+Example:
+- Project: Cloud-Governance
+- Environment: Dev
+- Owner: UserName
+
+---
+
+## Step 2: Apply Tags to Resources
+
+1. Go to S3 → Create bucket
+2. Create bucket:
+   - cost-governance-storage
+3. Add tags:
+
+- Project
+- Environment
+- Owner
+
+Repeat for second bucket with different values.
+
+---
+
+## Step 3: Activate Cost Allocation Tags
+
+1. Go to Billing → Cost Allocation Tags
+2. Activate:
+   - Project
+   - Environment
+   - Owner
+
+Note: Activation may take up to 24 hours.
+
+---
+
+## Step 4: Analyze Cost by Tags
+
+1. Open Cost Explorer
+2. Group by:
+   - Tag (Project or Owner)
+
+View:
+- Cost per project
+- Cost per owner
+
+---
+
+## Step 5: Enforce Tagging via IAM
+
+Create policy that denies EC2 creation if required tags are missing.
+
+---
+
+## Result
+
+- Cost accountability enforced
+- Resource ownership clearly defined
+- Tag-based governance active
