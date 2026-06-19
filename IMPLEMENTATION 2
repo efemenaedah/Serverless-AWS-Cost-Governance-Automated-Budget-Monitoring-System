@@ -1,0 +1,57 @@
+# Implementation 2: Forecast-Based Cost Monitoring
+
+## Objective
+
+Enhance cost governance by enabling predictive alerts that notify before overspending occurs.
+
+This shifts the system from reactive monitoring to proactive financial control.
+
+---
+
+## Step 1: Open Existing Budget
+
+1. Go to **Billing → Budgets**
+2. Select:
+   - monthly-cost-monitor
+3. Click **Edit**
+
+---
+
+## Step 2: Add Forecast-Based Alert
+
+1. Scroll to Alerts section
+2. Click **Add alert**
+3. Configure:
+
+- Threshold: 100%
+- Type: Forecasted cost
+- Condition:
+  - Trigger when forecasted cost exceeds budget
+
+---
+
+## Step 3: Attach SNS Notification
+
+1. Locate SNS section
+2. Add existing SNS topic ARN:
+   - cost-governance-alerts
+3. Save changes
+
+---
+
+## Step 4: Validate Behavior
+
+AWS forecast alerts depend on usage data:
+
+- If usage is low → prediction may take time
+- If usage is high → alert may trigger immediately
+
+This is expected AWS behavior.
+
+---
+
+## Result
+
+- System now predicts overspending
+- Alerts trigger BEFORE actual budget breach
+- Enables proactive financial governance
