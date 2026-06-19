@@ -1,0 +1,97 @@
+# Implementation 1: AWS Budget & Notification System
+
+## Objective
+
+Establish a basic cost governance layer that monitors AWS spending and triggers email alerts when defined thresholds are reached.
+
+This forms the foundation for all future FinOps automation layers.
+
+---
+
+## Architecture
+
+AWS Account → AWS Budget → SNS Topic → Email Notification
+
+---
+
+## Step 1: Enable Billing Access for IAM Users
+
+By default, billing data is only accessible by the root account.
+
+### Steps:
+1. Sign in as **Root User**
+2. Click your account name (top right)
+3. Go to **Account Settings**
+4. Scroll to:
+   - IAM User and Role Access to Billing Information
+5. Click **Edit**
+6. Enable:
+   - Activate IAM Access
+7. Save changes
+
+---
+
+## Step 2: Grant Billing Permissions to IAM User
+
+1. Go to **IAM → Users**
+2. Select admin user
+3. Click **Add permissions**
+4. Choose **Attach policies directly**
+5. Attach:
+   - Billing policy
+6. Confirm changes
+
+---
+
+## Step 3: Create SNS Topic
+
+SNS will handle cost notifications.
+
+1. Go to **SNS → Topics → Create topic**
+2. Select:
+   - Type: Standard
+   - Name: cost-governance-alerts
+3. Create topic
+
+---
+
+## Step 4: Create Email Subscription
+
+1. Open SNS topic
+2. Click **Create subscription**
+3. Set:
+   - Protocol: Email
+   - Endpoint: your email
+4. Confirm subscription via email
+
+---
+
+## Step 5: Create AWS Budget
+
+1. Go to **Billing → Budgets**
+2. Click **Create budget (Advanced)**
+
+### Configure:
+- Budget type: Cost budget
+- Name: monthly-cost-monitor
+- Period: Monthly
+- Budget type: Recurring
+- Amount: $3
+- Scope: All AWS services
+
+---
+
+## Step 6: Configure Budget Alert
+
+1. Add alert threshold:
+   - 80% actual cost
+2. Attach SNS topic:
+   - cost-governance-alerts
+
+---
+
+## Result
+
+- AWS Budget tracks monthly spend
+- SNS sends email alerts at 80%
+- Basic cost monitoring system is active
